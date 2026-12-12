@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#101820">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg">
+<title>Scooter Park 3D</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101820;color:white;font-family:system-ui,sans-serif;touch-action:none}
+#game{position:fixed;inset:0}canvas{display:block;width:100%;height:100%}
+#hud{position:absolute;inset:0;pointer-events:none;padding:env(safe-area-inset-top) 12px env(safe-area-inset-bottom)}
+#top{display:flex;justify-content:space-between;align-items:flex-start;font-weight:700;text-shadow:0 2px 5px #000}
+#stats{background:#101820bb;border-radius:12px;padding:8px 11px;font-size:13px}
+#buttons{position:absolute;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:end;gap:12px}
+.pad{display:grid;grid-template-columns:repeat(2,minmax(65px,85px));gap:7px;pointer-events:auto}
+button{border:1px solid #78909c;background:#203541eF;color:white;border-radius:13px;padding:12px 8px;font-weight:750;font-size:12px;min-height:48px;touch-action:none}
+button:active{background:#9be5c6;color:#10231d}
+#menu{position:absolute;inset:0;background:#101820eF;display:flex;align-items:center;justify-content:center;padding:20px}
+.panel{width:min(420px,100%);background:#1b2b35;border:1px solid #526773;border-radius:20px;padding:22px}
+h1{font-size:30px;margin:0 0 5px}.muted{color:#b4c4cc;font-size:13px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:18px}
+.primary{background:#9be5c6;color:#10231d}
+#orientation{display:none;position:absolute;inset:0;background:#101820;z-index:5;align-items:center;justify-content:center;text-align:center;padding:30px;font-weight:700}
+@media (orientation:portrait){#orientation{display:flex}}
+@media (orientation:landscape){#orientation{display:none}}
+@media (max-height:430px){button{min-height:40px;padding:8px;font-size:11px}.pad{grid-template-columns:repeat(2,70px)}}
+</style>
+</head>
+<body>
+<div id="game"></div>
+<div id="orientation">Поверни iPhone горизонтально ↻</div>
+<div id="hud">
+ <div id="top"><div id="stats">SCOOTER PARK 3D<br><span id="speed">Скорость: 0</span><br><span id="cash">Баланс: 0 ₽</span></div><div id="stats"><span id="trick">Готов к катанию</span></div></div>
+ <div id="buttons">
+  <div class="pad">
+   <button data-a="jump">⬆ ПРЫЖОК</button><button data-a="whip">TAILWHIP</button>
+   <button data-a="bar">BARSPIN</button><button data-a="spin">360°</button>
+  </div>
+  <div class="pad">
+   <button data-a="push">ТОЛЧОК</button><button data-a="brake">ТОРМОЗ</button>
+   <button data-a="camera">КАМЕРА 180°</button><button data-a="grind">GRIND</button>
+  </div>
+ </div>
+</div>
+<div id="menu"><div class="panel">
+ <div class="muted">ПЕРВАЯ 3D-ВЕРСИЯ</div><h1>SCOOTER PARK</h1>
+ <p class="muted">Тестовая 3D-площадка. Разгоняйся, прыгай с квотера и пробуй трюки.</p>
+ <div class="actions"><button class="primary" id="play">НАЧАТЬ</button><button id="reset">СБРОСИТЬ</button></div>
+ <p class="muted" style="margin-top:14px">Для лучшего управления поверни телефон горизонтально. Нажатие «Начать» может включить блокировку ориентации, если браузер поддерживает её.</p>
+ </div></div>
+<script type="module" src="./main.js"></script>
+</body></html>
